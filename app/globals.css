@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sidebar: #102322;
+  --color-sidebar-foreground: #e4eeec;
+  --color-sidebar-accent: #1b3936;
+  --color-sidebar-accent-foreground: #b5f5eb;
+  --color-sidebar-border: #28413e;
+  --color-sidebar-ring: #5eead4;
+}
