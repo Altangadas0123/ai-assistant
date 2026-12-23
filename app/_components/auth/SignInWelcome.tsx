@@ -1,5 +1,6 @@
 import { Orbit } from "lucide-react";
 import { SignInButton, SignUpButton } from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
 
 export const SignInWelcome = () => (
   <main className="grid min-h-dvh place-items-center bg-[#091414] px-6 text-center">
@@ -13,10 +14,10 @@ export const SignInWelcome = () => (
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <SignInButton>
-          <button className="">Sign In</button>
+          <Button className="w-25 h-12 rounded-xl py-3 px-4 flex items-center justify-center gap-2 bg-[#99F6E4] font-semibold text-base text-[#042F2E]">Sign In</Button>
         </SignInButton>
         <SignUpButton>
-          <button className="">Sign Up</button>
+          <Button className="w-37.75 h-12 rounded-xl py-3 px-4 flex items-center justify-center gap-2 font-medium text-base text-[#99F6E4]">Create account</Button>
         </SignUpButton>
       </div>
     </section>

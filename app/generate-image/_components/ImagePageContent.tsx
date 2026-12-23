@@ -14,7 +14,7 @@ export const ImagePageContent = ({ children }: PropsWithChildren) => (
       </section>
       <section className="min-w-0 space-y-4">
         <h2 className="text-lg font-semibold">Current image</h2>
-        <div className="grid min-h-80 place-items-center rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:min-h-[28rem]">
+        <div className="grid min-h-80 place-items-center rounded-3xl border border-white/10 bg-white/3 p-4 sm:min-h-112">
           <div className="max-w-sm space-y-3 text-center">
             <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-teal-300/20 bg-teal-300/10">
               <ImageIcon className="text-teal-300" size={22} />
