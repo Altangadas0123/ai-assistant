@@ -1,4 +1,5 @@
 import type { PropsWithChildren } from "react";
+import { Chatting } from "./components/Chatting";
 
 export const Welcome = ({ children }: PropsWithChildren) => (
   <section className="mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center px-5 py-10 sm:px-8">
@@ -10,7 +11,7 @@ export const Welcome = ({ children }: PropsWithChildren) => (
       <p className="mt-4 max-w-xl leading-7 text-zinc-400">
         Write down an idea or question. Chat is currently unavailable, and drafts clear when you leave this page.
       </p>
-
+      <Chatting />
       <div className="mt-8">{children}</div>
     </div>
   </section>

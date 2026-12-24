@@ -2,7 +2,8 @@
 
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
-import { Image as ImageIcon, MessageSquare } from "lucide-react";
+import { ArrowUp, Image as ImageIcon, MessageSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 type PromptInputProps = {
   mode: "chat" | "image";
@@ -26,9 +27,13 @@ export const PromptInput = ({ mode }: PromptInputProps) => {
           maxLength={8000}
           onChange={(event) => setPrompt(event.target.value)}
         />
-        <div className="flex items-center gap-2 px-1 pt-2 text-xs text-zinc-400">
-          <ModeIcon className="shrink-0 text-teal-300" size={16} />
-          <span>{mode === "image" ? "Image generation" : "Chat"} is unavailable. Drafts stay on this page.</span>
+        <div className="flex justify-between items-center gap-2 px-1 pt-2 text-xs text-zinc-400">
+          <div className="flex items-center gap-2 px-1 pt-2 text-xs text-zinc-400">
+            <ModeIcon className="shrink-0 text-teal-300" size={16} />
+            <span>{mode === "image" ? "Image generation" : "Chat"} is unavailable. Drafts stay on this page.</span>
+          </div>
+          
+          <Button className="bg-[red] hover:bg-green-300"><ArrowUp />Generate</Button>
         </div>
       </div>
     </div>
