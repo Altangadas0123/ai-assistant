@@ -1,31 +1,46 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-// ANTHROPIC_API_KEY-г .env.local-оос автоматаар уншина
 const client = new Anthropic();
 
 export const POST = async (request: Request) => {
   try {
-    const { question } = await request.json();
+    const { messages } = await request.json();
 
-    if (typeof question !== "string" || !question.trim()) {
+    if (!Array.isArray(messages) || messages.length === 0) {
       return Response.json({ error: "Асуултаа бичнэ үү." }, { status: 400 });
     }
 
-    const message = await client.messages.create({
-      model: "claude-haiku-5-5", // хамгийн хямд model
-      max_tokens: 2000, // хариултын дээд хэмжээ
+    const stream = client.messages.stream({
+      model: "claude-haiku-5-5", 
+      max_tokens: 2000, 
       system: "You are a helpful assistant. Keep answers short.",
-      messages: [{ role: "user", content: question }],
+      messages, 
     });
 
-    // content нь block-уудын жагсаалт, бидэнд зөвхөн text хэрэгтэй
-    const answer = message.content
-      .map((block) => (block.type === "text" ? block.text : ""))
-      .join("");
+    const encoder = new TextEncoder();
 
-    return Response.json({ answer });
+    const body = new ReadableStream({
+      start: async (controller) => {
+        try {
+          for await (const event of stream) {
+            if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+              controller.enqueue(encoder.encode(event.delta.text));
+            }
+          }
+          controller.close();
+        } catch (error) {
+          console.error(error);
+          controller.error(error);
+        }
+      },
+      cancel: () => stream.abort(), 
+    });
+
+    return new Response(body, {
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
   } catch (error) {
-    console.error(error); // алдааг terminal дээр харна
+    console.error(error); 
     return Response.json({ error: "Алдаа гарлаа. Terminal-аа шалгана уу." }, { status: 500 });
   }
 };

@@ -1,10 +1,9 @@
-import React from 'react'
+//app/_components/chat/components/Chatting.tsx
 
 export const Chatting = () => {
   return (
-    <div className='flex flex-col gap-6 bg-red-300 w-full h-full'>
-      <div className=''>q</div>
-      <div className=''>a</div>
+    <div className='flex flex-col gap-6  w-full h-full'>
+      jdfgj
     </div>
   )
 }
