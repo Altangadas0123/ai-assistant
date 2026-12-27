@@ -18,9 +18,9 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
       <body className="bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark">
         <ClerkProvider>
           {userId ? (
-            <div>
+            <div className="flex min-h-dvh flex-col">
               <AppHeader />
-              {children}
+              <div className="flex min-h-0 flex-1 flex-col">{children}</div>
             </div>
           ) : (
             <SignInWelcome />

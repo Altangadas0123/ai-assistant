@@ -11,8 +11,8 @@ export const Welcome = ({ children }: PropsWithChildren) => (
       <p className="mt-4 max-w-xl leading-7 text-zinc-400">
         Write down an idea or question. Chat is currently unavailable, and drafts clear when you leave this page.
       </p>
-      <Chatting />
-      <div className="mt-8">{children}</div>
+      {/* <Chatting />
+      <div className="mt-8">{children}</div> */}
     </div>
   </section>
 );
