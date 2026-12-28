@@ -9,7 +9,7 @@ type PromptInputProps = {
   mode: "chat" | "image";
   disabled?: boolean;
   error?: string;
-  onSend: (prompt: string) => Promise<void> | void;
+  onSend?: (prompt: string) => Promise<void> | void;
 };
 
 export const PromptInput = ({ mode, disabled, error, onSend }: PromptInputProps) => {
@@ -18,7 +18,7 @@ export const PromptInput = ({ mode, disabled, error, onSend }: PromptInputProps)
 
   const submit = async () => {
     const trimmed = prompt.trim();
-    if (!trimmed || disabled) return;
+    if (!trimmed || disabled || !onSend) return;
     setPrompt("");
     await onSend(trimmed);
   };
@@ -45,6 +45,7 @@ export const PromptInput = ({ mode, disabled, error, onSend }: PromptInputProps)
             placeholder={mode === "image" ? "Describe an image…" : "Ask anything…"}
             value={prompt}
             maxLength={8000}
+            disabled={!onSend || disabled}
             onChange={(e) => setPrompt(e.target.value)}
             onKeyDown={handleKeyDown}
           />
@@ -56,7 +57,7 @@ export const PromptInput = ({ mode, disabled, error, onSend }: PromptInputProps)
 
             <Button
               type="submit"
-              disabled={!prompt.trim() || disabled}
+              disabled={!prompt.trim() || disabled || !onSend}
               className="bg-[#2c7a6b] text-white hover:bg-[#359180]"
             >
               <ArrowUp className="mr-1 size-4" />
