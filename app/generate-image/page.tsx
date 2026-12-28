@@ -3,7 +3,7 @@ import { ImagePageContent } from "./_components/ImagePageContext";
 
 const Page = () => (
   <ImagePageContent>
-    <PromptInput mode="image"  />
+    <PromptInput mode="image" />
   </ImagePageContent>
 );
 
